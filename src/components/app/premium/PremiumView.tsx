@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import useSWR from "swr";
-import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
@@ -23,11 +22,9 @@ const PREMIUM = [
 ];
 
 export function PremiumView() {
-  const { me } = useAuth();
   const { data: sub, error, mutate } = useSWR<Subscription>("/me/subscription");
   const [busy, setBusy] = useState<"pay" | "sync" | "cancel" | null>(null);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
-  const [payerEmail, setPayerEmail] = useState(me?.email ?? "");
   const [confirmCancel, setConfirmCancel] = useState(false);
 
   // Al volver de Mercado Pago se consulta el estado del pago una vez (el aviso automático puede tardar unos segundos).
@@ -41,7 +38,7 @@ export function PremiumView() {
     setBusy("pay");
     setMessage(null);
     try {
-      const { checkoutUrl } = await api<{ checkoutUrl: string }>("/me/subscription/checkout", { method: "POST", json: { payerEmail: payerEmail.trim() } });
+      const { checkoutUrl } = await api<{ checkoutUrl: string }>("/me/subscription/checkout", { method: "POST" });
       window.location.assign(checkoutUrl);
     } catch (err) {
       setMessage({ kind: "error", text: err instanceof Error ? err.message : "No pudimos iniciar el pago." });
@@ -159,14 +156,10 @@ export function PremiumView() {
           <Card>
             <h2 className={styles.cardTitle}>Pasar a Premium</h2>
             <p className={styles.text}>
-              Vas a pagar en Mercado Pago, con la cuenta o la tarjeta que elijas. Se cobra todos los meses y podés cancelar cuando quieras desde esta pantalla. Premium se activa en cuanto se confirma el pago.
+              Te llevamos a Mercado Pago para pagar con tu cuenta o la tarjeta que elijas. Se cobra todos los meses y podés cancelar cuando quieras desde esta pantalla. Premium se activa en cuanto se confirma el pago.
             </p>
-            <label className={styles.label}>
-              Correo de tu cuenta de Mercado Pago
-              <input className={styles.input} type="email" value={payerEmail} onChange={(e) => setPayerEmail(e.target.value)} autoComplete="email" />
-            </label>
             <div>
-              <Button onClick={() => void pay()} loading={busy === "pay"} disabled={!payerEmail.includes("@")}>
+              <Button onClick={() => void pay()} loading={busy === "pay"}>
                 Pagar con Mercado Pago
               </Button>
             </div>
