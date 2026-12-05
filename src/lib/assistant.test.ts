@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { assistantErrorMessage, contextOf, MAX_CONTEXT } from "./assistant.ts";
+import { assistantErrorMessage, contextOf, MAX_CONTEXT, plainText } from "./assistant.ts";
 
 test("dado un error 429, cuando se traduce, entonces pide esperar", () => {
   assert.match(assistantErrorMessage(Object.assign(new Error("x"), { status: 429 })), /Esperá un momento/);
@@ -17,4 +17,10 @@ test("dada una conversación larga, cuando se arma el contexto, entonces se reco
 });
 test("dada una conversación sin mensajes de la persona, cuando se arma el contexto, entonces queda vacío", () => {
   assert.deepEqual(contextOf([{ role: "assistant", text: "hola" }]), []);
+});
+
+test("dado un texto con Markdown, cuando se limpia, entonces no quedan asteriscos y las listas llevan viñetas", () => {
+  const input = "* **Enalapril (10 mg):** Todos los días.\n  * Te quedan 28.\n*Atención: stock bajo.*";
+  assert.equal(plainText(input), "• Enalapril (10 mg): Todos los días.\n  • Te quedan 28.\nAtención: stock bajo.");
+  assert.equal(plainText("Sin formato 2*3"), "Sin formato 2*3");
 });

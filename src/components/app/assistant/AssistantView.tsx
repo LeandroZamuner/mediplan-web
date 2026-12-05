@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { api } from "@/lib/api";
-import { assistantErrorMessage, contextOf, EMERGENCY_NOTE } from "@/lib/assistant";
+import { assistantErrorMessage, contextOf, EMERGENCY_NOTE, plainText } from "@/lib/assistant";
 import type { ChatMessage, Preferences, Subscription } from "@/lib/types";
 import styles from "./AssistantView.module.css";
 
@@ -120,7 +120,7 @@ export function AssistantView() {
           )}
           {messages.map((m, i) => (
             <li key={i} className={`${styles.bubble} ${m.role === "user" ? styles.mine : styles.theirs}`}>
-              {m.text}
+              {m.role === "assistant" ? plainText(m.text) : m.text}
             </li>
           ))}
           {busy && <li className={`${styles.bubble} ${styles.theirs}`}>Pensando…</li>}
