@@ -9,6 +9,7 @@ import { Notice } from "@/components/ui/Notice";
 import { requestVerification } from "@/lib/account-mail";
 import { authErrorMessage } from "@/lib/auth-errors";
 import { firebaseAuth } from "@/lib/firebase";
+import { GoogleButton } from "./GoogleButton";
 import { ROLE_KEY } from "./AuthProvider";
 import styles from "./forms.module.css";
 
@@ -71,6 +72,16 @@ export function RegisterForm() {
           Crear cuenta
         </Button>
       </div>
+      <GoogleButton
+        onError={setError}
+        beforeSignIn={() => {
+          try {
+            localStorage.setItem(ROLE_KEY, role); // la cuenta nueva usa el perfil elegido arriba
+          } catch {
+            /* sin almacenamiento: se registra como paciente */
+          }
+        }}
+      />
       <div className={styles.links}>
         <span>¿Ya tenés cuenta?</span>
         <Link href="/iniciar-sesion" className={styles.link}>

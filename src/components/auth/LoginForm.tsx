@@ -8,6 +8,7 @@ import { Field } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { authErrorMessage } from "@/lib/auth-errors";
 import { firebaseAuth } from "@/lib/firebase";
+import { GoogleButton } from "./GoogleButton";
 import styles from "./forms.module.css";
 
 export function LoginForm() {
@@ -41,6 +42,7 @@ export function LoginForm() {
           Entrar
         </Button>
       </div>
+      <GoogleButton onError={setError} />
       <div className={styles.links}>
         <Link href="/recuperar" className={styles.link}>
           Olvidé mi contraseña
