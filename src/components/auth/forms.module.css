@@ -99,3 +99,24 @@
   font: inherit;
   cursor: pointer;
 }
+
+.or {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--k));
+  margin: calc(4 * var(--k)) 0;
+  color: var(--neutral-05);
+  font-size: max(14px, calc(16 * var(--k)));
+}
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--neutral-03);
+}
+.googleLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(12 * var(--k));
+}

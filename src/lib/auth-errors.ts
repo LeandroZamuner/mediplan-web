@@ -18,9 +18,23 @@ export function authErrorMessage(error: unknown): string {
       return "Revisá el correo: no parece válido.";
     case "auth/too-many-requests":
       return "Hiciste demasiados intentos. Esperá unos minutos y volvé a probar.";
+    case "auth/account-exists-with-different-credential":
+      return "Ya existe una cuenta con ese correo. Ingresá con tu contraseña.";
+    case "auth/popup-blocked":
+      return "Tu navegador bloqueó la ventana de Google. Permitila y probá de nuevo.";
+    case "auth/unauthorized-domain":
+      return "Este sitio todavía no está autorizado para ingresar con Google.";
+    case "auth/operation-not-allowed":
+      return "El ingreso con Google no está habilitado todavía.";
     case "auth/network-request-failed":
       return "No hay conexión. Revisá tu internet y probá de nuevo.";
     default:
       return "No pudimos completar la acción. Probá de nuevo en un momento.";
   }
+}
+
+/** La persona cerró la ventana de Google sin elegir una cuenta: no es un error, solo se vuelve al formulario. */
+export function isCancelledByUser(error: unknown): boolean {
+  const code = typeof error === "object" && error && "code" in error ? String((error as { code: unknown }).code) : "";
+  return code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request";
 }
