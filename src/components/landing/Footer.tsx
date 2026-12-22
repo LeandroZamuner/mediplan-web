@@ -28,7 +28,7 @@ function FooterLinks({ title, links }: { title: string; links: readonly { label:
 }
 
 export function Footer() {
-  const downloadAvailable = site.playStoreUrl !== "";
+  const downloadUrl = site.playStoreUrl || site.apkUrl;
   return (
     <footer className={styles.footer}>
       <div className={styles.textures} aria-hidden="true">
@@ -88,7 +88,7 @@ export function Footer() {
       </div>
 
       <div className={styles.actions}>
-        <Button href={site.playStoreUrl} variant="light" size="sm" disabled={!downloadAvailable}>
+        <Button href={downloadUrl} variant="light" size="sm" disabled={downloadUrl === ""}>
           {footer.downloadButton}
         </Button>
         <Button href="/registro" size="sm">
