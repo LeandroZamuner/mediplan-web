@@ -102,7 +102,8 @@ export const faq = {
 export const download = {
   title: "Descarga la app y nunca más olvides tomar tus medicamentos",
   button: "Descargar aplicación",
-  soon: "Próximamente en Google Play",
+  apkButton: "Descargar para Android (APK)",
+  apkNote: "Versión de prueba: al instalarla, Android puede pedirte que permitas la instalación desde el navegador.",
 } as const;
 
 export const footer = {

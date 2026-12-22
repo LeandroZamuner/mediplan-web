@@ -5,7 +5,8 @@ import { site } from "@/config/site";
 import styles from "./DownloadCta.module.css";
 
 export function DownloadCta() {
-  const available = site.playStoreUrl !== "";
+  const inPlayStore = site.playStoreUrl !== "";
+  const url = inPlayStore ? site.playStoreUrl : site.apkUrl;
   return (
     <section id="descargar" className={styles.section} aria-labelledby="download-title">
       <div className={styles.photo}>
@@ -22,10 +23,10 @@ export function DownloadCta() {
           {download.title}
         </h2>
         <div className={styles.actions}>
-          <Button href={site.playStoreUrl} size="lg" icon="download" iconPosition="right" disabled={!available}>
-            {download.button}
+          <Button href={url} size="lg" icon="download" iconPosition="right" disabled={url === ""}>
+            {inPlayStore ? download.button : download.apkButton}
           </Button>
-          {!available && <p className={styles.soon}>{download.soon}</p>}
+          {!inPlayStore && <p className={styles.soon}>{download.apkNote}</p>}
         </div>
       </div>
     </section>
